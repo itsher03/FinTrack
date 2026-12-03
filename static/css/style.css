@@ -1,0 +1,253 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #252b42;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #172554;
+    color: white;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 45px;
+    color: #60a5fa;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #cbd5e1;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: 50px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #64748b;
+}
+
+.profile {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.card p {
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.card span {
+    color: #16a34a;
+    font-size: 13px;
+}
+
+.transactions {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.transactions h2 {
+    margin-bottom: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.expense {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.income {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+@media (max-width: 800px) {
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: 180px;
+    }
+
+    .main-content {
+        padding: 20px;
+        overflow-x: auto;
+    }
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+form label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+form input,
+form select {
+    padding: 13px;
+    border: 1px solid #dce1eb;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #2563eb;
+}
+
+form button {
+    background: #2563eb;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #1d4ed8;
+}
+#incomeExpenseChart {
+    max-height: 300px;
+    width: 100%;
+}
+.chart-card {
+    max-width: 550px;
+}
+
+.chart-container {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.chart-card {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.chart-container {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.budget-progress {
+    width: 100%;
+    height: 12px;
+    background-color: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.budget-progress-fill {
+    height: 100%;
+    background-color: #36a2eb;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}

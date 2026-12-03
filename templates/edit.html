@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Transaction | FinTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-content">
+    <section class="transactions">
+        <h2>Edit Transaction</h2>
+
+        <form method="POST">
+            <label>Description</label>
+            <input type="text" name="description"
+                   value="{{ transaction.description }}" required>
+
+            <label>Category</label>
+            <select name="category" required>
+                {% for category in ['Food', 'Shopping', 'Transport', 'Bills', 'Salary', 'Other'] %}
+                <option value="{{ category }}"
+                    {% if transaction.category == category %}selected{% endif %}>
+                    {{ category }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Amount (₹)</label>
+            <input type="number" name="amount"
+                   value="{{ transaction.amount }}"
+                   min="0.01" step="0.01" required>
+
+            <label>Transaction Type</label>
+            <select name="transaction_type" required>
+                <option value="Income"
+                    {% if transaction.transaction_type == 'Income' %}selected{% endif %}>
+                    Income
+                </option>
+                <option value="Expense"
+                    {% if transaction.transaction_type == 'Expense' %}selected{% endif %}>
+                    Expense
+                </option>
+            </select>
+
+            <button type="submit">Save Changes</button>
+        </form>
+
+        <br>
+        <a href="{{ url_for('home') }}">Back to Dashboard</a>
+    </section>
+</div>
+
+</body>
+</html>
