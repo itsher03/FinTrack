@@ -146,7 +146,8 @@
         </section>
 
         <section class="transactions" id="transactions">
-    <h2>Recent Transactions</h2>
+    
+<h2>Recent Transactions</h2>
 
 <form method="GET" action="{{ url_for('home') }}" class="filter-form">
 
@@ -169,7 +170,8 @@
 
 </form>
 
-<table>
+<div class="table-wrapper">
+    <table>
         <thead>
             <tr>
                 <th>Description</th>
@@ -210,6 +212,8 @@
             {% endfor %}
         </tbody>
     </table>
+</div>
+
 </section>
 
     </main>
